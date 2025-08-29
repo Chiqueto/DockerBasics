@@ -1,0 +1,55 @@
+services:
+  # Banco de dados InfluxDB
+  influxdb:
+    image: influxdb:2.7
+    container_name: influxdb
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=password123
+      - DOCKER_INFLUXDB_INIT_ORG=todoorg
+      - DOCKER_INFLUXDB_INIT_BUCKET=todos
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=my-super-secret-auth-token
+    ports:
+      - "8086:8086"
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+    networks:
+      - todo_network
+
+  # Backend Node.js
+  backend:
+    build: ./backend
+    container_name: backend
+    ports:
+      - "5000:5000"
+    environment:
+      - INFLUX_URL=http://influxdb:8086
+      - INFLUX_TOKEN=my-super-secret-auth-token
+      - INFLUX_ORG=todoorg
+      - INFLUX_BUCKET=todos
+    depends_on:
+      - influxdb
+    networks:
+      - todo_network
+
+  # Frontend React
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "3020:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:5000
+      - HOST=0.0.0.0
+    depends_on:
+      - backend
+    networks:
+      - todo_network
+
+volumes:
+  influxdb_data:
+
+networks:
+  todo_network:
+    driver: bridge

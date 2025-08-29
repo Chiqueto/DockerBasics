@@ -1,0 +1,92 @@
+.App {
+  text-align: center;
+  background-color: #282c34;
+  min-height: 100vh;
+  color: white;
+}
+
+.App-header {
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.App-header h1 {
+  margin-bottom: 30px;
+  color: #61dafb;
+}
+
+.task-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  justify-content: center;
+}
+
+.task-form input {
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  flex: 1;
+  max-width: 300px;
+}
+
+.task-form button {
+  padding: 12px 20px;
+  font-size: 16px;
+  background-color: #61dafb;
+  color: #282c34;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.task-form button:hover:not(:disabled) {
+  background-color: #21a1c4;
+}
+
+.task-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.tasks-container {
+  margin-top: 30px;
+}
+
+.tasks-container h2 {
+  color: #61dafb;
+  margin-bottom: 20px;
+}
+
+.no-tasks {
+  font-style: italic;
+  color: #999;
+}
+
+.tasks-list {
+  list-style: none;
+  padding: 0;
+}
+
+.task-item {
+  background-color: #3a3f4b;
+  margin: 10px 0;
+  padding: 15px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+}
+
+.task-item span {
+  font-size: 16px;
+}
+
+.task-item small {
+  color: #999;
+  font-size: 12px;
+}
